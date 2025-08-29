@@ -1,5 +1,25 @@
+@model ProductsListViewModel
 @{
+    Layout = "_Layout";
     ViewData["Title"] = "Home Page";
 }
 
 <h1>Welcome to SportsStore</h1>
+
+<div>
+    @foreach (var product in Model?.Products ?? Enumerable.Empty<Product>())
+    {
+       <partial name="ProductSummary" model="product" />
+    }
+</div>
+<div page-model="@Model?.PageInfo" page-action="Index" 
+page-classes-enabled="true"
+page-class ="btn"
+page-class-normal="btn-outline-dark"
+page-class-selected="btn-primary"
+class="btn-group pull right m-1"
+>
+
+
+</div>   
+    
